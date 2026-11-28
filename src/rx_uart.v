@@ -120,9 +120,8 @@ module rx_uart (
             error <= 1'b1;
             state <= 0;
           end else begin
-            wait_states <= {1'b0, div};
-            return_state <= 0;
-            state <= 4;
+            ready <= 1'b1;  // byte done at mid stop bit; be idle for the next start bit
+            state <= 0;
           end
         end
 

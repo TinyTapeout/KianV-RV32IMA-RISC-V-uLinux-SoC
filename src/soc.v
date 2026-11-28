@@ -218,7 +218,7 @@ module soc (
   wire uart_rx_valid_rd;
   wire [31:0] rx_uart_data;
   wire uart_rx_valid    = cpu_mem_valid && rd && (cpu_mem_addr == `UART_RX_ADDR);
-  assign uart_rx_valid_rd = rd && uart_rx_valid;
+  assign uart_rx_valid_rd = rd && uart_rx_valid && !uart_rx_ready;  // one FIFO pop per read
   always @(posedge clk) uart_rx_ready <= !resetn ? 1'b0 : uart_rx_valid_rd;
 
   wire rx_uart_rdy = uart_rx_ready;

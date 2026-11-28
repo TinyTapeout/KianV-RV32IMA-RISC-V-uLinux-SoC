@@ -76,17 +76,11 @@ async def test_uart(dut):
     dut._log.info(f"UART Data: {data}")
     assert data == expected_str
 
-    # The code should convert these to lowercase and echo them
-    await uart_source.write(b"K")
-    await ClockCycles(dut.clk, 2500)
-    await uart_source.write(b"I")
-    await ClockCycles(dut.clk, 2500)
-    await uart_source.write(b"A")
-    await ClockCycles(dut.clk, 2500)
-    await uart_source.write(b"N")
-    await ClockCycles(dut.clk, 2500)
-    await uart_source.write(b"V")
-    await ClockCycles(dut.clk, 4000)
+    # The code should convert these to lowercase and echo them.
+    # Sent back-to-back (one stop bit, no idle gap) to cover RX framing and the RX FIFO.
+    await uart_source.write(b"KIANV")
+    await uart_source.wait()
+    await ClockCycles(dut.clk, 10000)
 
     data = uart_sink.read_nowait(5)
     dut._log.info(f"UART Data: {data}")
