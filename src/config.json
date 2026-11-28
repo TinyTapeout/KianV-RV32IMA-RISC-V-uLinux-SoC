@@ -19,8 +19,8 @@
   "DRT_ANTENNA_REPAIR_ITERS": 1,
 
   "//": "CLOCK_PERIOD - Increase this in case you are getting setup time violations.",
-  "//": "The value is in nanoseconds, so 50ns == 20MHz.",
-  "CLOCK_PERIOD": 60,
+  "//": "The value is in nanoseconds, so 62.5ns == 16MHz (matches clock_hz in info.yaml).",
+  "CLOCK_PERIOD": 62.5,
   "SYNTH_EXCLUDED_CELL_FILE": "dir::stdcells_exclude.txt",
 
   "//": "Sign off setup timing only at the nominal typical corner (~16 MHz). The slow",
