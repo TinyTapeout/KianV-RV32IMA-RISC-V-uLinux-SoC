@@ -16,7 +16,8 @@
   "PL_TARGET_DENSITY_PCT": 43,
 
   "//": "Fix antenna violations",
-  "DRT_ANTENNA_REPAIR_ITERS": 1,
+  "DRT_ANTENNA_REPAIR_ITERS": 10,
+  "DRT_ANTENNA_REPAIR_MARGIN": 50,
 
   "//": "CLOCK_PERIOD - Increase this in case you are getting setup time violations.",
   "//": "The value is in nanoseconds, so 62.5ns == 16MHz (matches clock_hz in info.yaml).",
