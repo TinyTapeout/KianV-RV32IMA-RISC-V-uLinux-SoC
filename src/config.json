@@ -19,6 +19,15 @@
   "//": "The value is in nanoseconds, so 20ns == 50MHz.",
   "CLOCK_PERIOD": 25,
 
+  "//": "LibreLane 3.x speed-ups (build ~45 min instead of 2+ hours):",
+  "//": "- timing-driven placement (default in LibreLane 2.x) avoids thousands of repair buffers",
+  "//": "- repair timing only at the nominal typical (setup) and fast (hold) corners;",
+  "//": "  the slow corner never closes and is not signed off",
+  "//": "- no post-route antenna repair loop (each round re-runs detailed routing)",
+  "PL_TIMING_DRIVEN": true,
+  "RSZ_CORNERS": ["nom_tt_025C_1v80", "nom_ff_n40C_1v95"],
+  "DRT_ANTENNA_REPAIR_ITERS": 0,
+
   "//": "Hold slack margin - Increase them in case you are getting hold violations.",
   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.05,
