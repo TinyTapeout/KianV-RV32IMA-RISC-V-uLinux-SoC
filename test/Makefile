@@ -3,7 +3,7 @@
 
 # defaults
 SIM ?= icarus
-#SIM_ARGS=-fst
+FST ?= -fst # Use more efficient FST format
 #SIM ?= verilator
 TOPLEVEL_LANG ?= verilog
 PROJ = $(PWD)/../src
